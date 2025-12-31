@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year</title>
+    <style>
+        body { margin: 0; padding: 0; overflow: hidden; background: #000; font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; color: white; text-align: center; }
+        #btn { padding: 15px 30px; font-size: 20px; background: #ff0066; border: none; border-radius: 50px; color: #fff; cursor: pointer; z-index: 10; box-shadow: 0 0 20px #ff0066; }
+        #main { display: none; flex-direction: column; align-items: center; }
+        h1 { font-size: 4rem; animation: colorMsg 1s infinite alternate; }
+        .msg { font-size: 1.5rem; padding: 20px; }
+        .bubble, .flower { position: absolute; bottom: -50px; animation: up 4s linear infinite; }
+        @keyframes up { to { transform: translateY(-110vh) rotate(360deg); opacity: 0; } }
+        @keyframes colorMsg { 0% { color: #ff0; text-shadow: 0 0 20px #ff0; } 100% { color: #0ff; text-shadow: 0 0 20px #0ff; } }
+    </style>
+</head>
+<body>
+    <button id="btn">क्लिक करें और देखें 🎁</button>
+    <div id="main">
+        <h1>HAPPY NEW YEAR</h1>
+        <div class="msg">Happy New Year Madam Ji 🥰❤️❤️❤️🌹🥰</div>
+    </div>
+    <script>
+        const btn = document.getElementById('btn');
+        btn.onclick = () => {
+            btn.style.display = 'none';
+            document.getElementById('main').style.display = 'flex';
+            setInterval(() => {
+                const el = document.createElement('div');
+                const isF = Math.random() > 0.5;
+                el.innerHTML = isF ? "🌸" : "🫧";
+                el.className = isF ? "flower" : "bubble";
+                el.style.left = Math.random() * 100 + "vw";
+                el.style.fontSize = "30px";
+                el.style.animationDuration = (Math.random() * 2 + 2) + "s";
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 4000);
+            }, 150);
+        };
+    </script>
+</body>
+</html>
